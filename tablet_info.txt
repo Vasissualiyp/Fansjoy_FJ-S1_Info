@@ -1,0 +1,69 @@
+Fansjoy FJ-S1 Drawing Tablet
+=============================
+
+USB IDs     : Vendor 2D80 / Product 3011
+Serial      : FJ64D000000000
+Active area : 115 × 72 mm  (logical res 15200 × 9500)
+Pressure    : 8192 levels
+Tilt        : X and Y axes, ±9000 units
+
+
+TABLET BODY — 5 buttons (cable-left / normal orientation, top to bottom)
+-------------------------------------------------------------------------
+Button 1 (top)     → KEY_H  (h)   factory default  — Hand / Pan tool
+Button 2           → KEY_I  (i)   factory default  — eyedropper / colour pIcker
+Button 3 (middle)  → KEY_E  (e)   factory default  — Eraser
+Button 4           → KEY_V  (v)   factory default  — selection / moVe
+Button 5 (bottom)  → KEY_B  (b)   factory default  — Brush
+
+Suggested remaps (configured via fjs1-setup → input-remapper):
+  Button 1  → Ctrl+Z        Undo
+  Button 2  → Ctrl+Shift+Z  Redo
+  Button 3  → E             Eraser (keep)
+  Button 4  → B             Brush
+  Button 5  → Space         Pan / Hand tool (hold in most apps)
+
+The buttons send plain HID keyboard reports (Report ID 2, no modifiers by
+default). Remapping is handled by input-remapper; presets live at:
+  ~/.config/input-remapper-2/presets/Fansjoy FJ-S1 Keyboard/FJ-S1.json
+
+
+PEN — 2 side buttons
+---------------------
+Lower button (closer to tip)  → BTN_STYLUS   right-click in most apps
+Upper button                   → BTN_STYLUS2  middle-click / eraser toggle
+
+Pen also reports:
+  BTN_TOUCH   — tip touching surface
+  In Range    — pen hovering (cursor moves without drawing)
+  Invert flag — pen flipped to eraser end (if supported by app)
+
+
+LINUX / HYPRLAND SETUP
+-----------------------
+Device nodes:
+  /dev/input/event27   — pen / stylus (ABS axes + pen buttons)
+  /dev/input/event257  — tablet body buttons (keyboard HID)
+
+Hyprland device names:
+  fansjoy-fj-s1           — tablet (used in hyprland.conf device block)
+  fansjoy-fj-s1-keyboard  — button keyboard interface
+
+Config files managed by ~/scripts/tablet/configure_tablet.py:
+  ~/.config/hypr/tablet.conf
+  ~/.config/input-remapper-2/presets/Fansjoy FJ-S1 Keyboard/FJ-S1.json
+
+Run  fjs1-setup  to reconfigure interactively.
+Run  fjs1-setup --apply  to re-apply saved config (used in autostart).
+
+The input-remapper system service must be enabled in NixOS:
+  services.input-remapper.enable = true;   (set in Vas-Office-Nix/configuration.nix)
+
+
+TRANSFORM VALUES (Hyprland)
+----------------------------
+0  — vertical,   cable on top
+1  — horizontal, cable on right
+2  — vertical,   cable on bottom
+3  — horizontal, cable on left   ← FJ-S1 normal position
+4–7 — same as 0–3 but mirrored
